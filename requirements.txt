@@ -1,0 +1,29 @@
+# Core
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+
+# HTTP client
+requests==2.32.3
+
+# CLI
+typer==0.16.0
+rich==13.9.4
+
+# Analytics
+pandas==2.2.3
+plotly==5.24.1
+matplotlib==3.10.0
+seaborn==0.13.2
+wordcloud==1.9.4
+
+# Export
+openpyxl==3.1.5
+
+# Templates
+jinja2==3.1.5

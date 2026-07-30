@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+
+{% if stats.total_vacancies == 0 %}
+<div class="empty-state">
+  <h2>База вакансий пуста</h2>
+  <p>Запустите сбор данных:</p>
+  <pre><code>python -m app.cli.main parse</code></pre>
+  <p>или через API: <code>POST /api/v1/parse</code></p>
+</div>
+{% else %}
+<div class="cards-grid">
+  <div class="card">
+    <div class="card-value">{{ stats.total_vacancies }}</div>
+    <div class="card-label">Вакансий</div>
+  </div>
+  <div class="card">
+    <div class="card-value">{{ stats.total_employers }}</div>
+    <div class="card-label">Работодателей</div>
+  </div>
+  <div class="card">
+    <div class="card-value">{{ stats.total_cities }}</div>
+    <div class="card-label">Городов</div>
+  </div>
+  <div class="card">
+    <div class="card-value">{{ stats.total_skills }}</div>
+    <div class="card-label">Навыков</div>
+  </div>
+  {% if stats.salary.average %}
+  <div class="card accent">
+    <div class="card-value">{{ "{:,.0f}".format(stats.salary.average).replace(",", " ") }}</div>
+    <div class="card-label">Средняя зарплата</div>
+  </div>
+  <div class="card accent">
+    <div class="card-value">{{ "{:,.0f}".format(stats.salary.median).replace(",", " ") }}</div>
+    <div class="card-label">Медианная зарплата</div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="two-columns">
+  <section class="panel">
+    <h2>Топ работодателей</h2>
+    <table class="data-table">
+      <thead><tr><th>Компания</th><th class="num">Вакансий</th></tr></thead>
+      <tbody>
+        {% for item in stats.top_employers[:10] %}
+        <tr><td>{{ item.name }}</td><td class="num">{{ item.count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>Топ городов</h2>
+    <table class="data-table">
+      <thead><tr><th>Город</th><th class="num">Вакансий</th></tr></thead>
+      <tbody>
+        {% for item in stats.top_cities[:10] %}
+        <tr><td>{{ item.name }}</td><td class="num">{{ item.count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Топ навыков</h2>
+  <div class="skill-cloud">
+    {% for item in stats.top_skills[:20] %}
+    <span class="skill-tag" style="font-size: {{ 0.85 + (item.count / (stats.top_skills[0].count or 1)) * 0.8 }}rem">
+      {{ item.name }} <em>{{ item.count }}</em>
+    </span>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

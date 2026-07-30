@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Companies — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Companies</h1>
+
+<table class="data-table">
+  <thead>
+    <tr><th>#</th><th>Компания</th><th class="num">Вакансий</th><th class="num">Средняя ЗП</th></tr>
+  </thead>
+  <tbody>
+    {% for company in companies %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ company.name }}</td>
+      <td class="num">{{ company.count }}</td>
+      <td class="num">{{ "{:,.0f}".format(company.avg_salary).replace(",", " ") if company.avg_salary else "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Vacancies — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Vacancies <span class="muted">({{ page_data.total }})</span></h1>
+
+<form class="search-form" method="get" action="/vacancies">
+  <input type="text" name="query" value="{{ query }}" placeholder="Поиск по названию вакансии…">
+  <button type="submit">Найти</button>
+</form>
+
+<table class="data-table vacancies-table">
+  <thead>
+    <tr>
+      <th>Вакансия</th><th>Компания</th><th>Город</th><th>Зарплата</th><th>Опыт</th><th>Опубликована</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in page_data.items %}
+    <tr>
+      <td>
+        {% if v.alternate_url %}
+        <a href="{{ v.alternate_url }}" target="_blank">{{ v.name }}</a>
+        {% else %}
+        {{ v.name }}
+        {% endif %}
+        <div class="muted small">
+          {% for s in v.skills[:5] %}<span class="chip">{{ s.name }}</span>{% endfor %}
+        </div>
+      </td>
+      <td>{{ v.employer.name if v.employer else "—" }}</td>
+      <td>{{ v.city.name if v.city else "—" }}</td>
+      <td class="num">
+        {% if v.salary %}
+          {% if v.salary.salary_from and v.salary.salary_to %}
+            {{ "{:,}".format(v.salary.salary_from).replace(",", " ") }} – {{ "{:,}".format(v.salary.salary_to).replace(",", " ") }}
+          {% elif v.salary.salary_from %}
+            от {{ "{:,}".format(v.salary.salary_from).replace(",", " ") }}
+          {% else %}
+            до {{ "{:,}".format(v.salary.salary_to).replace(",", " ") }}
+          {% endif %}
+          {{ v.salary.currency or "" }}
+        {% else %}
+          —
+        {% endif %}
+      </td>
+      <td>{{ v.experience or "—" }}</td>
+      <td>{{ v.published_at.strftime("%d.%m.%Y") if v.published_at else "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if page_data.pages > 1 %}
+<nav class="pagination">
+  {% if page_data.page > 1 %}
+  <a href="/vacancies?page={{ page_data.page - 1 }}{% if query %}&query={{ query }}{% endif %}">← Назад</a>
+  {% endif %}
+  <span>Страница {{ page_data.page }} из {{ page_data.pages }}</span>
+  {% if page_data.page < page_data.pages %}
+  <a href="/vacancies?page={{ page_data.page + 1 }}{% if query %}&query={{ query }}{% endif %}">Вперёд →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

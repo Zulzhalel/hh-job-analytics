@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Charts — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Charts</h1>
+
+{% if not reports %}
+<div class="empty-state">
+  <h2>Графики ещё не построены</h2>
+  <p>Сгенерируйте их командой:</p>
+  <pre><code>python -m app.cli.main reports</code></pre>
+</div>
+{% else %}
+<p class="muted">Файлы из директории <code>reports/</code>. PNG встроены в страницу; HTML-графики интерактивны (Plotly).</p>
+<div class="charts-grid">
+  {% for report in reports %}
+  <figure class="chart-card">
+    {% if report.suffix == ".png" %}
+    <img src="/reports/{{ report.name }}" alt="{{ report.stem }}" loading="lazy">
+    {% else %}
+    <a class="chart-link" href="/reports/{{ report.name }}" target="_blank">Открыть интерактивный график ↗</a>
+    {% endif %}
+    <figcaption>{{ report.name }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Skills — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Skills</h1>
+
+<section class="panel">
+  <h2>Частота технологий</h2>
+  <div class="bars">
+    {% for tech in technologies if tech.count > 0 %}
+    <div class="bar-row">
+      <span class="bar-label">{{ tech.technology }}</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width: {{ (tech.count / technologies[0].count * 100) | round(1) }}%"></div>
+      </div>
+      <span class="bar-value">{{ tech.count }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Топ навыков</h2>
+  <table class="data-table">
+    <thead><tr><th>#</th><th>Навык</th><th class="num">Вакансий</th><th class="num">Доля спроса</th></tr></thead>
+    <tbody>
+      {% for skill in skills %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ skill.name }}</td>
+        <td class="num">{{ skill.vacancies_count }}</td>
+        <td class="num">{{ "%.1f"|format(skill.demand_share * 100) }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

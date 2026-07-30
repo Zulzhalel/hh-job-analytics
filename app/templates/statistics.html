@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Statistics — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Statistics</h1>
+
+<section class="panel">
+  <h2>Зарплаты</h2>
+  <table class="data-table">
+    <tbody>
+      <tr><td>Вакансий с указанной зарплатой</td><td class="num">{{ stats.salary.vacancies_with_salary }}</td></tr>
+      <tr><td>Средняя</td><td class="num">{{ "{:,.0f}".format(stats.salary.average).replace(",", " ") if stats.salary.average else "—" }}</td></tr>
+      <tr><td>Медиана</td><td class="num">{{ "{:,.0f}".format(stats.salary.median).replace(",", " ") if stats.salary.median else "—" }}</td></tr>
+      <tr><td>Минимум</td><td class="num">{{ "{:,.0f}".format(stats.salary.minimum).replace(",", " ") if stats.salary.minimum else "—" }}</td></tr>
+      <tr><td>Максимум</td><td class="num">{{ "{:,.0f}".format(stats.salary.maximum).replace(",", " ") if stats.salary.maximum else "—" }}</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="two-columns">
+  <section class="panel">
+    <h2>Топ работодателей ({{ stats.top_employers|length }})</h2>
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Компания</th><th class="num">Вакансий</th><th class="num">Средняя ЗП</th></tr></thead>
+      <tbody>
+        {% for item in stats.top_employers %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ item.name }}</td>
+          <td class="num">{{ item.count }}</td>
+          <td class="num">{{ "{:,.0f}".format(item.avg_salary).replace(",", " ") if item.avg_salary else "—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel">
+    <h2>Топ городов ({{ stats.top_cities|length }})</h2>
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Город</th><th class="num">Вакансий</th><th class="num">Средняя ЗП</th></tr></thead>
+      <tbody>
+        {% for item in stats.top_cities %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ item.name }}</td>
+          <td class="num">{{ item.count }}</td>
+          <td class="num">{{ "{:,.0f}".format(item.avg_salary).replace(",", " ") if item.avg_salary else "—" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Частота технологий</h2>
+  <table class="data-table">
+    <thead><tr><th>Технология</th><th class="num">Вакансий</th><th class="num">Доля</th></tr></thead>
+    <tbody>
+      {% for tech in stats.technologies %}
+      <tr>
+        <td>{{ tech.technology }}</td>
+        <td class="num">{{ tech.count }}</td>
+        <td class="num">{{ "%.1f"|format(tech.share * 100) }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HH.ru Job Analytics{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">HH<span>Analytics</span></a>
+      <ul class="nav-links">
+        <li><a href="/" class="{{ 'active' if active_page == 'dashboard' }}">Dashboard</a></li>
+        <li><a href="/statistics" class="{{ 'active' if active_page == 'statistics' }}">Statistics</a></li>
+        <li><a href="/charts" class="{{ 'active' if active_page == 'charts' }}">Charts</a></li>
+        <li><a href="/vacancies" class="{{ 'active' if active_page == 'vacancies' }}">Vacancies</a></li>
+        <li><a href="/companies" class="{{ 'active' if active_page == 'companies' }}">Companies</a></li>
+        <li><a href="/skills" class="{{ 'active' if active_page == 'skills' }}">Skills</a></li>
+        <li><a href="/salary-analytics" class="{{ 'active' if active_page == 'salary' }}">Salary Analytics</a></li>
+        <li><a href="/docs" target="_blank">API Docs</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="container main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>HH.ru Job Parser &amp; Analytics — данные получены через
+        <a href="https://github.com/hhru/api" target="_blank">официальный API HeadHunter</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

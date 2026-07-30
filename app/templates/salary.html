@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Salary Analytics — HH.ru Job Analytics{% endblock %}
+{% block content %}
+<h1 class="page-title">Salary Analytics</h1>
+
+<section class="panel">
+  <h2>Общая статистика</h2>
+  <div class="cards-grid">
+    <div class="card"><div class="card-value">{{ "{:,.0f}".format(analytics.overall.average).replace(",", " ") if analytics.overall.average else "—" }}</div><div class="card-label">Средняя</div></div>
+    <div class="card"><div class="card-value">{{ "{:,.0f}".format(analytics.overall.median).replace(",", " ") if analytics.overall.median else "—" }}</div><div class="card-label">Медиана</div></div>
+    <div class="card"><div class="card-value">{{ "{:,.0f}".format(analytics.overall.minimum).replace(",", " ") if analytics.overall.minimum else "—" }}</div><div class="card-label">Минимум</div></div>
+    <div class="card"><div class="card-value">{{ "{:,.0f}".format(analytics.overall.maximum).replace(",", " ") if analytics.overall.maximum else "—" }}</div><div class="card-label">Максимум</div></div>
+  </div>
+</section>
+
+{% macro salary_table(title, rows) %}
+<section class="panel">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+  <table class="data-table">
+    <thead><tr><th>Категория</th><th class="num">Средняя ЗП</th><th class="num">Вакансий</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.category }}</td>
+        <td class="num">{{ "{:,.0f}".format(row.average).replace(",", " ") if row.average else "—" }}</td>
+        <td class="num">{{ row.count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">Недостаточно данных.</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{{ salary_table("По опыту работы", analytics.by_experience) }}
+{{ salary_table("По графику работы", analytics.by_schedule) }}
+{{ salary_table("По городам", analytics.by_city) }}
+{{ salary_table("По поисковым запросам", analytics.by_query) }}
+{% endblock %}

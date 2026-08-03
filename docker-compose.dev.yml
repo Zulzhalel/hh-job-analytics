@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      context: .
+      target: development
+    container_name: hh-analytics-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/hh_analytics.db
+      - LOG_LEVEL=DEBUG
+      - DEBUG=true
+    env_file:
+      - .env
+    volumes:
+      # Живой код с хоста — uvicorn --reload подхватывает изменения
+      - .:/app
+      - hh-dev-data:/app/data
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      target: development
+    container_name: hh-analytics-tests
+    profiles: ["tests"]
+    command: pytest -v --cov=app --cov-report=term-missing
+    environment:
+      - DATABASE_URL=sqlite:////tmp/test.db
+    volumes:
+      - .:/app
+
+volumes:
+  hh-dev-data:

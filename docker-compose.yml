@@ -1,0 +1,38 @@
+services:
+  app:
+    build:
+      context: .
+      target: production
+    container_name: hh-analytics
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/hh_analytics.db
+      - LOG_LEVEL=INFO
+      - DEBUG=false
+    env_file:
+      - .env
+    volumes:
+      - hh-data:/app/data
+      - ./reports:/app/reports
+      - ./exports:/app/exports
+    restart: unless-stopped
+
+  parser:
+    build:
+      context: .
+      target: production
+    container_name: hh-analytics-parser
+    profiles: ["parser"]
+    command: python -m app.cli.main parse
+    environment:
+      - DATABASE_URL=sqlite:////app/data/hh_analytics.db
+    env_file:
+      - .env
+    volumes:
+      - hh-data:/app/data
+    depends_on:
+      - app
+
+volumes:
+  hh-data:

@@ -43,6 +43,10 @@ class HHApiClient:
                 "Accept": "application/json",
             }
         )
+        if self._settings.hh_access_token:
+            self._session.headers["Authorization"] = (
+                f"Bearer {self._settings.hh_access_token}"
+            )
 
     # ------------------------------------------------------------------
     # Публичные методы API

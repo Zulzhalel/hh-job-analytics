@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     # HeadHunter API
     hh_api_base_url: str = "https://api.hh.ru"
     hh_user_agent: str = "hh-job-analytics/1.0 (contact@example.com)"
+    # Токен приложения (client credentials) — HH закрыл анонимный доступ
+    # к /vacancies; получить: https://dev.hh.ru/admin → POST /oauth/token
+    # с grant_type=client_credentials. Пустая строка = без авторизации.
+    hh_access_token: str = ""
     hh_request_timeout: int = 30
     hh_max_retries: int = 3
     hh_retry_backoff: float = 1.5

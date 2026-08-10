@@ -14,8 +14,8 @@
 **Парсер вакансий HH.ru через официальный API с аналитикой IT-рынка:
 зарплаты, навыки, работодатели, города, графики и дашборд.**
 
-[![CI](https://github.com/zool/hh-job-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/zool/hh-job-analytics/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-85%25%2B-brightgreen)](https://github.com/zool/hh-job-analytics)
+[![CI](https://github.com/Zulzhalel/hh-job-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Zulzhalel/hh-job-analytics/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/badge/coverage-85%25%2B-brightgreen)](https://github.com/Zulzhalel/hh-job-analytics)
 [![Python](https://img.shields.io/badge/python-3.13-blue?logo=python&logoColor=white)](https://www.python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-red)](https://www.sqlalchemy.org)
@@ -89,7 +89,7 @@ flake8 · mypy · pre-commit
 ### Docker (рекомендуется)
 
 ```bash
-git clone https://github.com/zool/hh-job-analytics.git
+git clone https://github.com/Zulzhalel/hh-job-analytics.git
 cd hh-job-analytics
 cp .env.example .env
 docker compose up --build
@@ -98,7 +98,7 @@ docker compose up --build
 ### Локально
 
 ```bash
-git clone https://github.com/zool/hh-job-analytics.git
+git clone https://github.com/Zulzhalel/hh-job-analytics.git
 cd hh-job-analytics
 python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
@@ -280,7 +280,7 @@ PR и issues приветствуются — см. [CONTRIBUTING.md](CONTRIBUTI
 
 **zool** — Python Backend Developer
 
-- GitHub: [@zool](https://github.com/zool)
+- GitHub: [@zool](https://github.com/Zulzhalel)
 
 ## FAQ
 

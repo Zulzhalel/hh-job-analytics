@@ -20,6 +20,7 @@ from app.config.settings import Settings, get_settings  # noqa: E402
 from app.core.logging import get_logger  # noqa: E402
 from app.utils.constants import TRACKED_TECHNOLOGIES  # noqa: E402
 from app.utils.text import find_technologies  # noqa: E402
+
 # fmt: on
 
 logger = get_logger(__name__)
